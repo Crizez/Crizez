@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy 3rd Monthsary ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    width:360px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+/* typing text */
+#typing{
+    font-size:16px;
+    color:#444;
+    min-height:60px;
+    border-right:3px solid #ff4d6d;
+    display:inline-block;
+    padding-right:5px;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink{
+    50%{border-color:transparent;}
+}
+
+/* button */
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform: translateY(100vh); opacity:0;}
+    50%{opacity:1;}
+    100%{transform: translateY(-10vh); opacity:0;}
+}
+
+/* flower bouquet */
+.bouquet{
+    position:absolute;
+    font-size:80px;
+    bottom:20px;
+}
+
+.left{ left:40px; }
+.right{ right:40px; }
+
+/* hide youtube player */
+.music{
+    position:absolute;
+    width:0;
+    height:0;
+    border:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- YouTube background music -->
+<iframe 
+id="musicPlayer"
+class="music"
+src="https://youtu.be/r7Syib2LeH0?si=htgLd42RM2dZlFht"
+allow="autoplay">
+</iframe>
+
+<!-- flowers -->
+<div class="bouquet left">💐</div>
+<div class="bouquet right">💐</div>
+
+<div class="card">
+<h1>Happy 3rd Monthsary ❤️</h1>
+
+<p id="typing"></p>
+
+<button onclick="startExperience()">Play Message 💌</button>
+</div>
+
+<script>
+
+const message = "HAPPY 3RD MOTHSARYYYY BABYYYY, i just want to say that im very lucky to have you kahit minsan may tupak ka at lagi moko inaaway love na love parin kita kahit ganyan ka sakin hehe. I hope we can meet na this year that will be the greatest wish I will have. Pasensya na rin if ito lang ang nabigay ko ngayong monthsary natin. I hope you appreciate it baby. Lucky to have you talaga kasi kahit nasa up and down ko anjan ka lagi sa tabi ko hehe. HAPPY 3RD MONTHSARY ULIT BABYYY, I LOVE YOUUUU MWAH 😘😘";
+
+let i = 0;
+
+function startExperience(){
+    startTyping();
+}
+
+/* typing effect */
+function startTyping(){
+    document.getElementById("typing").innerHTML="";
+    i=0;
+    type();
+}
+
+function type(){
+    if(i < message.length){
+        document.getElementById("typing").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(type,40);
+    }
+}
+
+/* floating hearts */
+for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
